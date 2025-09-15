@@ -1,0 +1,10 @@
+trigger:
+  branches:
+    include:
+      - qa
+
+pool:
+  name: 'A11'
+
+steps:
+  - script: echo "Hello Everyone"
