@@ -13,4 +13,4 @@ pool:
   name: 'A11'
 
 steps:
-  - script: echo "Pipeline2 started after Pipeline1"
+  - script: echo "Pipeline2 started afterr Pipeline1"
