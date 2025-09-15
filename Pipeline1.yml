@@ -7,5 +7,5 @@ pool:
   name: 'A11'
 
 steps:
-  - script: echo "Hello Everyone raj rajdaha"
+  - script: echo "Hello Everyone raj ranchi"
 
