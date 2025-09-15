@@ -2,8 +2,8 @@ trigger: none
 
 resources:
   pipelines:
-    - pipeline: pipeline2        # alias
-      source: Raj-repo-pip2    # exact name of Pipeline2 in Azure DevOps
+    - pipeline: pipeline2 
+      source: Raj-repo-pip2
       trigger:
         branches:
           include:
