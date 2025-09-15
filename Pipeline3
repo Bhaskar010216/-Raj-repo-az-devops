@@ -1,0 +1,16 @@
+trigger: none 
+
+resources:
+  pipelines:
+    - pipeline: pipeline2
+      source: 'Pipeline-2'
+      trigger:
+        branches:
+          include:
+            - qa
+
+pool:
+  name: 'A11'
+
+steps:
+  - script: echo "Pipeline3 started after pipeline2"
