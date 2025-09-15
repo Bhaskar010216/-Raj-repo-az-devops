@@ -1,9 +1,9 @@
-trigger: none   # don't trigger directly on branch
+trigger: none 
 
 resources:
   pipelines:
-    - pipeline: pipeline1        # alias
-      source: Raj-repo-pip1      # exact name of Pipeline1 in Azure DevOps
+    - pipeline: pipeline1  
+      source: Raj-repo-pip1 
       trigger:
         branches:
           include:
