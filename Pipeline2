@@ -1,0 +1,16 @@
+trigger: none
+
+resources:
+  pipelines:
+    - pipeline: Pipeline1
+      source: 'Pipeline1'  
+      trigger:
+        branches:
+          include:
+            - qa
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - script: echo "✅ Pipeline2 started after Pipeline1"
