@@ -10,7 +10,7 @@ pr:
       - main        # PR validation for main branch
 
 pool:
-  name: 'A11'      # or use Microsoft-hosted agent like 'Azure Pipelines' if you prefer
+  name: 'A11'      # your self-hosted agent
 
 variables:
   buildArtifact: '$(Build.ArtifactStagingDirectory)'
@@ -22,19 +22,19 @@ stages:
       - job: Build
         steps:
           - checkout: self
-          - script: |
-              echo "Build step placeholder"
-              mkdir -Force $(buildArtifact)
-              echo "hello from build" > $(buildArtifact)/app.txt
+
+          # Create a sample artifact file (use PowerShell for Windows agent)
+          - task: PowerShell@2
             displayName: 'Create artifact files'
-
-          - task: CopyFiles@2
             inputs:
-              SourceFolder: '$(buildArtifact)'
-              Contents: '**'
-              TargetFolder: '$(buildArtifact)'
+              targetType: 'inline'
+              script: |
+                Write-Output "Build step placeholder"
+                New-Item -Path "$(buildArtifact)\app.txt" -ItemType File -Force -Value "hello from build"
 
+          # Publish the artifact
           - task: PublishBuildArtifacts@1
+            displayName: 'Publish build artifact'
             inputs:
               pathToPublish: '$(buildArtifact)'
               artifactName: 'drop'
