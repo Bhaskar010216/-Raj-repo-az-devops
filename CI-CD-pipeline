@@ -1,0 +1,41 @@
+# azure-pipelines.yml (CI)
+trigger:
+  branches:
+    include:
+      - main        # pipeline runs when commits go to main (including merges)
+
+pr:
+  branches:
+    include:
+      - main        # PR validation for main branch
+
+pool:
+  name: 'A11'      # or use Microsoft-hosted agent like 'Azure Pipelines' if you prefer
+
+variables:
+  buildArtifact: '$(Build.ArtifactStagingDirectory)'
+
+stages:
+  - stage: Build
+    displayName: 'Build & publish artifact'
+    jobs:
+      - job: Build
+        steps:
+          - checkout: self
+          - script: |
+              echo "Build step placeholder"
+              mkdir -Force $(buildArtifact)
+              echo "hello from build" > $(buildArtifact)/app.txt
+            displayName: 'Create artifact files'
+
+          - task: CopyFiles@2
+            inputs:
+              SourceFolder: '$(buildArtifact)'
+              Contents: '**'
+              TargetFolder: '$(buildArtifact)'
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              pathToPublish: '$(buildArtifact)'
+              artifactName: 'drop'
+              publishLocation: 'Container'
